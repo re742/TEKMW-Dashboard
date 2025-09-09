@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OTP Verification | TEKMW</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/otp_verify.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Enter OTP</h2>
+
+    <form method="POST" action="{{ url_for('verify_otp', purpose=purpose, email=email) }}">
+      <input type="text" name="otp" placeholder="Enter OTP" required />
+      <button type="submit" class="btn" id="verifyBtn">Verify</button>
+    </form>
+
+    <div id="timerBox">02:00</div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="error">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="info">
+      OTP sent to: <strong>{{ email }}</strong>
+    </div>
+
+    <div class="resend-link">
+      Didn't receive OTP?
+      <a href="{{ url_for('resend_otp', purpose=purpose, email=email) }}">Resend OTP</a>
+    </div>
+  </div>
+
+  <!-- ✅ Correctly added JS link -->
+  <script src="{{ url_for('static', filename='js/otp_verify.js') }}"></script>
+</body>
+</html>
